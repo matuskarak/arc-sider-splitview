@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 320px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px;
+      color: #1a1a1a;
+      background: #fff;
+    }
+    h2 {
+      font-size: 15px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .section {
+      margin-bottom: 16px;
+    }
+    .label {
+      font-size: 11px;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+    .shortcut-display {
+      background: #f5f5f5;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+      color: #333;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .shortcut-display:hover {
+      border-color: #4a90d9;
+      background: #f0f6ff;
+    }
+    .shortcut-display.recording {
+      border-color: #e74c3c;
+      background: #fff5f5;
+      animation: pulse 1.5s infinite;
+    }
+    .shortcut-display.recording .hint {
+      color: #e74c3c;
+      font-weight: 400;
+      font-size: 12px;
+    }
+    @keyframes pulse {
+      0%, 100% { border-color: #e74c3c; }
+      50% { border-color: #f5a0a0; }
+    }
+    .shortcut-display .not-set {
+      color: #999;
+      font-weight: 400;
+    }
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    button {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      background: #f8f8f8;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    button:hover { background: #eee; }
+    button.primary {
+      background: #4a90d9;
+      color: white;
+      border-color: #3a7bc8;
+    }
+    button.primary:hover { background: #3a7bc8; }
+    button.danger {
+      color: #e74c3c;
+      border-color: #f5a0a0;
+    }
+    button.danger:hover { background: #fff5f5; }
+    .status {
+      margin-top: 12px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      display: none;
+    }
+    .status.success {
+      display: block;
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+    .status.info {
+      display: block;
+      background: #e3f2fd;
+      color: #1565c0;
+    }
+    .tip {
+      margin-top: 12px;
+      padding: 10px;
+      background: #fffde7;
+      border-radius: 6px;
+      font-size: 11px;
+      color: #666;
+      line-height: 1.5;
+    }
+    .tip strong { color: #333; }
+  </style>
+</head>
+<body>
+  <h2>Arc Sider Split View</h2>
+
+  <div class="section">
+    <div class="label">Sider keyboard shortcut</div>
+    <div class="shortcut-display" id="shortcutDisplay">
+      <span class="not-set">Click to record shortcut...</span>
+    </div>
+    <div class="btn-row">
+      <button class="primary" id="recordBtn">Record</button>
+      <button class="danger" id="clearBtn">Clear</button>
+    </div>
+  </div>
+
+  <div class="status" id="status"></div>
+
+  <div class="tip">
+    <strong>How it works:</strong> Set the same shortcut you use in Sider to open the side panel. When you press it, Split View will open automatically alongside Sider.
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
